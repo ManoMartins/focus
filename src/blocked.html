@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Français - Bas les pattes !</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap');
+
+    :root {
+      --primary-blue: #3B82F6;
+      --primary-purple: #8B5CF6;
+      --off-white: #F8F9FA;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      /* Vertical Center */
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      position: relative;
+      background-color: #111;
+      color: white;
+    }
+
+    /* Background Image (Set via JS) */
+    .bg-image {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.5s ease-in;
+      z-index: -2;
+    }
+
+    /* Heavy Gradient Overlay (Left to Right) */
+    .bg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.2) 100%);
+      z-index: -1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      padding: 0 60px;
+      text-align: left;
+    }
+
+    /* Header / Logo */
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      opacity: 0.8;
+    }
+
+    .logo-shield {
+      width: 24px;
+      height: 24px;
+      background: #EF4444;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .logo-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      /* System Data */
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Main Typography */
+    h1.main-title {
+      font-family: 'JetBrains Mono', monospace;
+      /* Raw Impact */
+      font-size: 5rem;
+      font-weight: 800;
+      /* Extra Bold */
+      margin: 0 0 24px 0;
+      line-height: 1;
+      letter-spacing: -4px;
+      /* Tight coding style */
+    }
+
+    .subtitle {
+      font-family: 'Inter', sans-serif;
+      /* Human Instruction */
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+
+    /* Buttons */
+    .action-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      height: 48px;
+      border-radius: 8px;
+      padding: 0 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+    }
+
+    /* Whitelist "Drawer" */
+    .whitelist-drawer {
+      margin-top: 24px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .mini-card {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .mini-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .mini-card img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-image" id="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="container">
+
+
+    <h1 class="main-title">Bas les pattes !</h1>
+
+    <div class="subtitle">
+      Le niveau C9 ne s'atteint pas en flânant.<br>
+      Focus Français a verrouillé cette distraction pour protéger votre immersion.
+    </div>
+
+    <div class="whitelist-drawer" id="shortcuts-container">
+      <!-- Fallback Icons (Real Images) -->
+      <a href="https://lemonde.fr" class="mini-card" title="Le Monde">
+        <img src="https://www.google.com/s2/favicons?domain=lemonde.fr&sz=128" alt="Le Monde">
+      </a>
+      <a href="https://rfi.fr" class="mini-card" title="RFI">
+        <img src="https://www.google.com/s2/favicons?domain=rfi.fr&sz=128" alt="RFI">
+      </a>
+      <a href="https://tv5monde.com" class="mini-card" title="TV5">
+        <img src="https://www.google.com/s2/favicons?domain=tv5monde.com&sz=128" alt="TV5">
+      </a>
+    </div>
+
+
+  </div>
+
+  <script type="module">
+    import { storage } from './utils/storage';
+
+    const BACKGROUNDS = [
+      'https://images.unsplash.com/photo-1576771304215-6d4d30f7bb63?q=80&w=2000&auto=format&fit=crop', // Banff Winter (Blue/White)
+      'https://images.unsplash.com/photo-1549144511-30c512d3953c?q=80&w=2000&auto=format&fit=crop', // Quebec Old City (Warm Lights)
+      'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?q=80&w=2000&auto=format&fit=crop', // Aurora (Green/Dark)
+      'https://images.unsplash.com/photo-1543962226-818f4301073f?q=80&w=2000&auto=format&fit=crop', // Toronto Skyline (Sunset)
+      'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=2000&auto=format&fit=crop'  // Mountain Peak (Dramatic)
+    ];
+
+    // Set Random Bg
+    const bgEl = document.getElementById('bg-image');
+    if (bgEl) {
+      const randomImg = BACKGROUNDS[Math.floor(Math.random() * BACKGROUNDS.length)];
+      bgEl.style.backgroundImage = `url('${randomImg}')`;
+    }
+
+    // Buttons
+    document.getElementById('go-back-btn').addEventListener('click', () => {
+      history.back();
+    });
+
+    document.getElementById('study-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      const drawer = document.querySelector('.whitelist-drawer');
+      drawer.style.background = "rgba(139, 92, 246, 0.2)";
+      setTimeout(() => drawer.style.background = "transparent", 300);
+    });
+
+    async function init() {
+      const data = await storage.get();
+      // Load Lists
+      const lists = data.lists || { study: [] };
+      const shortcutsContainer = document.getElementById('shortcuts-container');
+      const studySites = lists.study || [];
+
+      if (studySites.length > 0) {
+        shortcutsContainer.innerHTML = '';
+        studySites.slice(0, 5).forEach(site => {
+          const url = site.startsWith('http') ? site : `https://${site}`;
+          let pureHost = site.replace(/^https?:\/\//, '').split('/')[0];
+          const faviconUrl = `https://www.google.com/s2/favicons?domain=${pureHost}&sz=128`;
+
+          const card = document.createElement('a');
+          card.href = url;
+          card.className = 'mini-card';
+          card.title = pureHost;
+          card.innerHTML = `<img src="${faviconUrl}" alt="${pureHost.charAt(0)}"/>`;
+
+          shortcutsContainer.appendChild(card);
+        });
+      }
+    }
+    init();
+  </script>
+</body>
+
+</html>

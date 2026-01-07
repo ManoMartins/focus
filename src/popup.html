@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Français</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="status-indicator">
+        <span class="pulsing-dot"></span>
+        <span class="status-text">Synchronisation active</span>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button id="open-dashboard" aria-label="Statistiques"
+          style="background: none; border: none; cursor: pointer; color: var(--color-text-light);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </button>
+        <button id="open-options" aria-label="Réglages">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+            </path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-label">TEMPS RESTANT</div>
+        <div class="hero-value" id="remaining-time">--:--</div>
+      </section>
+      <section class="progress-section">
+        <div class="progress-header">
+          <span class="progress-label">Objectif Quotidien</span>
+          <span class="progress-value"><span id="study-progress-val">0</span> / 4h</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="study-progress-bar" style="width: 0%"></div>
+        </div>
+      </section>
+      <section class="data-grid">
+        <div class="data-item">
+          <span class="data-label">Étude</span>
+          <span class="data-value" id="study-time">0m</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">Bonus</span>
+          <span class="data-value positive" id="bonus-time">+0m</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">Utilisé</span>
+          <span class="data-value" id="distraction-time">0m</span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="mot-du-jour">
+        <span class="mdj-label">Mot du jour</span>
+        <div class="mdj-content">
+          <span class="mdj-word" id="mdj-word">Épanouissement</span>
+          <span class="mdj-translation" id="mdj-translation">Thriving / Fulfillment</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+
+</html>

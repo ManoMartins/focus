@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Français - Défi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap');
+
+    :root {
+      --navy: #1A2B48;
+      --off-white: #F8F9FA;
+      --red-alert: #EF4444;
+      --royal-blue: #3B82F6;
+      --neon-green: #22C55E;
+      --grey-dark: #374151;
+      --border: #E5E7EB;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #333;
+      /* Fallback */
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://source.unsplash.com/random/1920x1080/?study,desk');
+      background-size: cover;
+      overflow: hidden;
+    }
+
+    /* Interruption Backdrop */
+    .backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(15px) grayscale(50%);
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      background: var(--off-white);
+      width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      z-index: 2;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Risk Bar */
+    .risk-bar {
+      background: var(--red-alert);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-content {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Pressure Timer */
+    .timer-section {
+      position: relative;
+    }
+
+    .timer-wrapper {
+      position: relative;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: var(--royal-blue);
+      width: 100%;
+      /* JS will animate this */
+      border-radius: 2px;
+      transition: width 1s linear, background-color 0.3s;
+    }
+
+    .timer-value {
+      position: absolute;
+      top: -24px;
+      right: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    /* Question */
+    h1 {
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* 2x2 Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .option-btn:hover {
+      border-color: var(--royal-blue);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .key-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--grey-dark);
+      background: #F3F4F6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 8px;
+    }
+
+    /* Feedback & Diff */
+    .feedback-section {
+      display: none;
+      background: #1F2937;
+      /* Dark Grey box */
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 12px;
+      color: #E5E7EB;
+      font-size: 13px;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .diff-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .diff-wrong {
+      text-decoration: line-through;
+      color: var(--red-alert);
+    }
+
+    .diff-correct {
+      color: var(--neon-green);
+      font-weight: 700;
+    }
+
+    .grammar-snippet {
+      border-top: 1px solid #374151;
+      padding-top: 8px;
+      margin-top: 8px;
+      line-height: 1.4;
+      color: #9CA3AF;
+    }
+
+    .cooldown-info {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    #retry-btn {
+      background: var(--grey-dark);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: not-allowed;
+      width: 100%;
+      font-weight: 600;
+    }
+
+    #retry-btn.active {
+      background: var(--royal-blue);
+      cursor: pointer;
+    }
+
+    /* Animations */
+    .shake {
+      animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+      box-shadow: 0 0 15px var(--red-alert);
+      border: 1px solid var(--red-alert);
+    }
+
+    @keyframes shake {
+
+      10%,
+      90% {
+        transform: translate3d(-1px, 0, 0);
+      }
+
+      20%,
+      80% {
+        transform: translate3d(2px, 0, 0);
+      }
+
+      30%,
+      50%,
+      70% {
+        transform: translate3d(-4px, 0, 0);
+      }
+
+      40%,
+      60% {
+        transform: translate3d(4px, 0, 0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="backdrop"></div>
+
+  <div class="card" id="quiz-card">
+    <div class="risk-bar">Pénalité de Solde: -20% en cas d'échec ou temps écoulé</div>
+
+    <div class="card-content">
+      <!-- Pressure Timer -->
+      <div class="timer-section">
+        <div class="timer-value" id="pressure-timer-val">15</div>
+        <div class="timer-wrapper">
+          <div class="timer-fill" id="pressure-timer-bar"></div>
+        </div>
+      </div>
+
+      <h1 id="question-text">Chargement...</h1>
+
+      <div class="options-grid" id="options-container">
+        <!-- Buttons injected by JS -->
+      </div>
+
+      <!-- Feedback / Diff System -->
+      <div class="feedback-section" id="feedback-section">
+        <div class="diff-line">
+          <span>❌</span>
+          <span class="diff-wrong" id="diff-your-answer">...</span>
+        </div>
+        <div class="diff-line">
+          <span>✅</span>
+          <span class="diff-correct" id="diff-correct-answer">...</span>
+        </div>
+
+        <div class="grammar-snippet" id="grammar-snippet">
+          <!-- Rule goes here -->
+        </div>
+
+        <div class="cooldown-info">
+          <button id="retry-btn" disabled>Attendez <span id="cooldown-val">60</span>s</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="quiz.ts"></script>
+</body>
+
+</html>

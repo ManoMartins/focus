@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réglages - Focus Français</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+
+  <header id="main-header">
+    <div class="header-content">
+      <div class="brand">
+        <span class="logo-dot">●</span>
+        <h1>FOCUS FRANÇAIS <span class="version">v1.2</span></h1>
+      </div>
+      <div class="master-switch-container">
+        <label class="switch-label">MASTER SWITCH</label>
+        <label class="switch">
+          <input type="checkbox" id="master-switch">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid-container">
+
+    <!-- Left Column: Study (Gold) -->
+    <section class="card form-card study-card">
+      <div class="card-header">
+        <span class="icon">📚</span>
+        <h2>Zone d'Étude</h2>
+      </div>
+      <p class="desc">Sites qui génèrent du crédit de temps.</p>
+
+      <div class="list-container">
+        <div class="input-group">
+          <input type="text" id="new-study-site" placeholder="ex: tv5monde.com">
+          <button id="add-study-site" class="btn-icon">✚</button>
+        </div>
+        <ul id="study-list" class="site-list glow-gold"></ul>
+      </div>
+    </section>
+
+    <!-- Right Column: Leisure (Red) -->
+    <section class="card form-card leisure-card">
+      <div class="card-header">
+        <span class="icon">🚫</span>
+        <h2>Zone de Restrição</h2>
+      </div>
+      <p class="desc">Sites bloqués (Liste Noire).</p>
+
+      <div class="list-container">
+        <div class="input-group">
+          <input type="text" id="new-blacklist-site" placeholder="ex: twitter.com">
+          <button id="add-blacklist-site" class="btn-icon danger">✚</button>
+        </div>
+        <ul id="blacklist-list" class="site-list glow-red"></ul>
+      </div>
+    </section>
+
+    <!-- Precision Panel (Center Bottom) -->
+    <section class="card precision-panel">
+      <div class="panel-header">
+        <span class="icon">⚙️</span>
+        <h2>Calibrage de Précision</h2>
+      </div>
+
+      <div class="precision-grid">
+        <!-- Daily Goal -->
+        <div class="control-group">
+          <label>Limite Quotidienne (min)</label>
+          <div class="number-input">
+            <input type="number" id="distraction-limit" min="1" max="180">
+            <span class="unit">MIN</span>
+          </div>
+        </div>
+
+        <!-- Frequency Slider (?) -->
+        <div class="control-group">
+          <label>Ratio de Bonus (1h étude = X min lazer)</label>
+          <div class="slider-container">
+            <span id="ratio-val" class="mono-val">10</span>
+            <input type="range" id="ratio-slider" min="1" max="20" step="1">
+          </div>
+        </div>
+
+        <!-- Cloud/Firebase -->
+        <div class="control-group full-width">
+          <label>Clé d'API (Firebase / Cloud)</label>
+          <input type="text" id="firebase-key" class="tech-input" placeholder="AIzaSy...">
+        </div>
+
+        <!-- Google Gemini AI -->
+        <div class="control-group full-width">
+          <label>Clé d'API Google Gemini (Pour le résumeur)</label>
+          <div class="input-with-icon">
+            <input type="password" id="gemini-key" class="tech-input" placeholder="AIzaSy... (Gemini API)">
+            <button id="toggle-gemini-visibility" class="btn-icon-small">👁️</button>
+          </div>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank"
+            style="font-size: 11px; color: #3B82F6; text-decoration: none; margin-top: 4px; display: block;">Obtenir une
+            clé (Google AI Studio)</a>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div id="diff-indicator" class="diff-chip hidden">Modifications non sauvegardées</div>
+        <button id="save-settings" class="btn-primary">SAUVEGARDER CONFIGURATION</button>
+      </div>
+
+      <div id="status-msg"></div>
+    </section>
+
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+
+</html>

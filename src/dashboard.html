@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Focus Français</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap');
+
+    :root {
+      --navy: #1A2B48;
+      --blue: #3B82F6;
+      --red: #EF4444;
+      --bg: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text: #1A2B48;
+      --text-light: #64748B;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar/Header */
+    .sidebar {
+      width: 80px;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 0;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      font-size: 32px;
+      margin-bottom: 40px;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex-grow: 1;
+      padding: 32px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-date {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    /* Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      padding: 24px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+      position: relative;
+    }
+
+    h3.card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin: 0 0 16px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Stats Cards */
+    .stat-card {
+      grid-column: span 4;
+    }
+
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .stat-sub {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* Charts */
+    .chart-container-lg {
+      grid-column: span 8;
+      height: 300px;
+    }
+
+    .chart-container-sm {
+      grid-column: span 4;
+      height: 300px;
+    }
+
+    /* List */
+    .list-card {
+      grid-column: span 6;
+      min-height: 400px;
+    }
+
+    .site-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .site-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-favicon {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+    }
+
+    .site-name {
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .site-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .progress-track {
+      width: 80px;
+      height: 4px;
+      background: #F1F5F9;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    /* Table Styles */
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .history-table th {
+      text-align: left;
+      font-size: 13px;
+      color: var(--text-light);
+      padding: 12px 16px;
+      border-bottom: 2px solid #F1F5F9;
+      font-weight: 600;
+    }
+
+    .history-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 14px;
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-study {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--blue);
+    }
+
+    .badge-distraction {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--red);
+    }
+
+    .badge-neutral {
+      background: #F1F5F9;
+      color: var(--text-light);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+      align-items: center;
+    }
+
+    .page-btn {
+      padding: 8px 16px;
+      border: 1px solid #E2E8F0;
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="sidebar">
+    <div class="logo-icon">🇫🇷</div>
+  </nav>
+
+  <main class="main-content">
+    <h1 class="header-title">TABLEAU DE BORD</h1>
+    <div class="header-date" id="current-date">--</div>
+
+    <div class="dashboard-grid">
+      <!-- KPIS -->
+      <div class="card stat-card">
+        <h3 class="card-title">Temps Étude (24h)</h3>
+        <div class="stat-value" id="kpi-study">0h 0m</div>
+        <div class="stat-sub">Objectif: 4h</div>
+      </div>
+
+      <div class="card stat-card">
+        <h3 class="card-title">Temps Distraction</h3>
+        <div class="stat-value" id="kpi-distraction">0h 0m</div>
+        <div class="stat-sub" style="color: var(--red)">Limite: <span id="kpi-limit">30</span>m</div>
+      </div>
+
+      <div class="card stat-card">
+        <h3 class="card-title">Score de Focus</h3>
+        <div class="stat-value" id="kpi-score">0%</div>
+        <div class="stat-sub">Ratio Étude/Total</div>
+      </div>
+
+      <!-- Main Charts -->
+      <div class="card chart-container-lg">
+        <h3 class="card-title">Activités par Heure</h3>
+        <canvas id="hourlyChart"></canvas>
+      </div>
+
+      <div class="card chart-container-sm">
+        <h3 class="card-title">Répartition</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+      <!-- Details -->
+      <div class="card list-card" style="grid-column: span 6;">
+        <h3 class="card-title">Top Sites (Étude)</h3>
+        <div id="top-study-list"></div>
+      </div>
+
+      <div class="card list-card" style="grid-column: span 6;">
+        <h3 class="card-title">Top Distractions</h3>
+        <div id="top-distraction-list"></div>
+      </div>
+
+      <!-- Advanced Analytics (CLB9) -->
+      <div class="card chart-container-sm">
+        <h3 class="card-title">Résistance à la Traduction (IRT)</h3>
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+          <div class="stat-value" id="kpi-irt">0.0</div>
+          <div class="stat-sub">Clics / 1k mots</div>
+        </div>
+      </div>
+
+      <div class="card chart-container-lg">
+        <h3 class="card-title">Densité d'Exposition (DED)</h3>
+        <canvas id="dedChart"></canvas>
+      </div>
+
+      <div class="card chart-container-lg" style="grid-column: span 12;">
+        <h3 class="card-title">Volatilité du Solde (Stabilité)</h3>
+        <canvas id="volatilityChart"></canvas>
+      </div>
+
+      <div class="card chart-container-lg" style="grid-column: span 12; height: auto; min-height: 200px;">
+        <h3 class="card-title">Heatmap de Domínio Gramatical</h3>
+        <div id="grammar-heatmap" style="display: flex; flex-wrap: wrap; gap: 12px;"></div>
+      </div>
+
+      <!-- Full History -->
+      <div class="card" style="grid-column: span 12;">
+        <h3 class="card-title">Historique Complet</h3>
+        <div style="overflow-x: auto;">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Site</th>
+                <th>Durée</th>
+                <th>Catégorie</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button id="prev-page" class="page-btn">Précédent</button>
+          <span id="page-info" style="font-size: 14px; color: var(--text-light);">Page 1</span>
+          <button id="next-page" class="page-btn">Suivant</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="dashboard.ts"></script>
+</body>
+
+</html>
